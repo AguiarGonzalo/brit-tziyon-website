@@ -129,3 +129,10 @@ img {
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
   border-radius: var(--radius-md);
 }
+/* Show the content even when scroll animations cannot run. */
+@media (scripting: none) {
+  #root [style*="opacity:0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

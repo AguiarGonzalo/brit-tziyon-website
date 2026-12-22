@@ -25,7 +25,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <p>© {new Date().getFullYear()} כל הזכויות שמורות - ברית ציון</p>
+                    <p>© 2024 כל הזכויות שמורות - ברית ציון</p>
                 </div>
             </div>
         </footer>
