@@ -3,8 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ZoomIn } from 'lucide-react'
 import './Certificates.css'
 
+const certImages = Object.values(import.meta.glob('../assets/images/certificates/*.webp', {
+    eager: true,
+    import: 'default',
+}))
+
 const Certificates = () => {
-    const [certImages, setCertImages] = useState([])
     const [selectedImage, setSelectedImage] = useState(null)
 
     useEffect(() => {
@@ -13,17 +17,6 @@ const Certificates = () => {
         }
         window.addEventListener('keydown', handleKeyDown)
         return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [])
-
-    useEffect(() => {
-        const loadImages = async () => {
-            const imageModules = import.meta.glob('../assets/images/certificates/*.webp')
-            const loadedImages = await Promise.all(
-                Object.values(imageModules).map((importImage) => importImage())
-            )
-            setCertImages(loadedImages.map((module) => module.default))
-        }
-        loadImages()
     }, [])
 
     return (
@@ -41,11 +34,6 @@ const Certificates = () => {
                 </motion.div>
 
                 <div className="certs-grid">
-                    {certImages.length === 0
-                        ? Array.from({ length: 3 }).map((_, i) => (
-                            <div key={i} className="cert-card skeleton" />
-                        ))
-                        : null}
                     {certImages.map((imgSrc, index) => (
                         <motion.div
                             key={index}
