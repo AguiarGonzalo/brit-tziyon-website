@@ -111,7 +111,7 @@ const Contact = () => {
                             <span className="icon">📍</span>
                             <div>
                                 <h3>אזורי פעילות</h3>
-                                <p className="contact-text">מגיע לכל רחבי הארץ</p>
+                                <p className="contact-text">אזור הדרום והמרכז</p>
                             </div>
                         </div>
                     </div>

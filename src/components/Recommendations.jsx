@@ -3,8 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ZoomIn } from 'lucide-react'
 import './Recommendations.css'
 
+const recImages = Object.values(import.meta.glob('../assets/images/recommendations/*.webp', {
+    eager: true,
+    import: 'default',
+}))
+
 const Recommendations = () => {
-    const [recImages, setRecImages] = useState([])
     const [selectedImage, setSelectedImage] = useState(null)
 
     useEffect(() => {
@@ -13,17 +17,6 @@ const Recommendations = () => {
         }
         window.addEventListener('keydown', handleKeyDown)
         return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [])
-
-    useEffect(() => {
-        const loadImages = async () => {
-            const imageModules = import.meta.glob('../assets/images/recommendations/*.webp')
-            const loadedImages = await Promise.all(
-                Object.values(imageModules).map((importImage) => importImage())
-            )
-            setRecImages(loadedImages.map((module) => module.default))
-        }
-        loadImages()
     }, [])
 
     return (
@@ -36,11 +29,6 @@ const Recommendations = () => {
                 </div>
 
                 <div className="testimonials-grid gallery-mode">
-                    {recImages.length === 0
-                        ? Array.from({ length: 6 }).map((_, i) => (
-                            <div key={i} className="testimonial-image-card skeleton" />
-                        ))
-                        : null}
                     {recImages.map((imgSrc, index) => (
                         <motion.div
                             key={index}

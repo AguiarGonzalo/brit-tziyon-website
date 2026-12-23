@@ -12,7 +12,7 @@ const Navbar = () => {
             setScrolled(window.scrollY > 50)
 
             // Detect active section
-            const sections = ['home', 'about', 'safety', 'certificates', 'recommendations', 'preparations', 'contact']
+            const sections = ['home', 'about', 'safety', 'certificates', 'recommendations', 'preparations', 'torah', 'contact']
             for (let i = sections.length - 1; i >= 0; i--) {
                 const el = document.getElementById(sections[i])
                 if (el && window.scrollY >= el.offsetTop - 120) {
@@ -32,6 +32,7 @@ const Navbar = () => {
         { title: 'תעודות והסמכות', href: '#certificates', id: 'certificates' },
         { title: 'המלצות', href: '#recommendations', id: 'recommendations' },
         { title: 'הכנות לברית', href: '#preparations', id: 'preparations' },
+        { title: 'ספרים והרצאות', href: '#torah', id: 'torah' },
         { title: 'צרו קשר', href: '#contact', id: 'contact' }
     ]
 
